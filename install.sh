@@ -9,6 +9,7 @@ sudo yum install git -y
 java -version
 sudo dnf remove java-27-amazon-corretto-\* -y      # If install version 27 mistakly then remove
 
+yum list java*
 sudo yum install java-21-amazon-corretto.x86_64    # 21 is jenkins supported version
 
 #-------------Amazon Linux 2023----jenkins install--------------
