@@ -6,7 +6,10 @@ sudo yum update -y
 sudo yum install git -y
 
 #-------java dependency for jenkins--------
-sudo yum install java-21-amazon-corretto.x86_64
+java -version
+sudo dnf remove java-27-amazon-corretto-\* -y      # If install version 27 mistakly then remove
+
+sudo yum install java-21-amazon-corretto.x86_64    # 21 is jenkins supported version
 
 #-------------Amazon Linux 2023----jenkins install--------------
 sudo wget -O /etc/yum.repos.d/jenkins.repo https://pkg.jenkins.io/redhat-stable/jenkins.repo
