@@ -23,7 +23,7 @@ sudo systemctl status jenkins
 #--------get password--------------------------
 cat /var/lib/jenkins/secrets/initialAdminPassword
 
-#--------Some time Jenkins connection issue then--------------------------
+#-------------Some time Jenkins connection issue then--------------------------
 sudo systemctl status jenkins
 sudo systemctl restart jenkins                    --If Jenkins is inactive
 sudo systemctl enable jenkins
@@ -34,6 +34,13 @@ EC2 → Instances → Select your instance → Security → Security Groups → 
 
 Ensure you have: Type	Port	Source  SSH	22	  Your IP
                             Custom  TCP	8080	Your IP
+
+#-------------install terraform --------------------
+sudo yum install -y yum-utils
+sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/AmazonLinux/hashicorp.repo
+sudo yum -y install terraform
+
+terraform -version
 
 #-------------ubuntu----jenkins install--------------
 sudo apt update
@@ -51,11 +58,4 @@ sudo systemctl status jenkins --no-pager
 java -version
 sudo ss -lntp | grep 8080
 sudo cat /var/lib/jenkins/secrets/initialAdminPassword
-
-# --------------------install terraform --------------------
-sudo yum install -y yum-utils
-sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/AmazonLinux/hashicorp.repo
-sudo yum -y install terraform
-
-terraform -version
 
