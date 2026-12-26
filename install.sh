@@ -24,6 +24,13 @@ sudo systemctl status jenkins
 #--------get password--------------------------
 cat /var/lib/jenkins/secrets/initialAdminPassword
 
+#--------Some time Jenkins connection issue then--------------------------
+Check your AWS Security Group
+EC2 → Instances → Select your instance → Security → Security Groups → Inbound rules.
+
+Ensure you have: Type	Port	Source  SSH	22	  Your IP
+                            Custom  TCP	8080	Your IP
+
 #-------------ubuntu----jenkins install--------------
 sudo apt update
 sudo apt upgrade -y
