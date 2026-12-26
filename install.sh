@@ -25,6 +25,11 @@ sudo systemctl status jenkins
 cat /var/lib/jenkins/secrets/initialAdminPassword
 
 #--------Some time Jenkins connection issue then--------------------------
+sudo systemctl status jenkins
+sudo systemctl restart jenkins                    --If Jenkins is inactive
+sudo systemctl enable jenkins
+sudo ss -lntp | grep 8080
+
 Check your AWS Security Group
 EC2 → Instances → Select your instance → Security → Security Groups → Inbound rules.
 
